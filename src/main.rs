@@ -181,7 +181,7 @@ fn tp3_exo2() {
         io::stdin().read_line(&mut saisie).expect("pb lecture mois");
         
         match saisie.trim().parse::<i32>() {
-            Ok(n) if n>=1 && n<=12 => break n,
+            Ok(n) if (1..=12).contains(&n) => break n,
             Ok(_) => println!("le mois doit être entre 1 et 12"),
             Err(_) => println!("Saisie invalide. Veuillez entrer un nombre valide."),
         }
@@ -200,7 +200,7 @@ fn tp3_exo2() {
     }
 
     if mois == 2{
-        if (annee % 400 == 0) || ( (annee % 4 == 0) && (annee %100 !=0) ){ println!("29 jours");}
+        if annee.is_multiple_of(400) || ( annee.is_multiple_of(4) && !annee.is_multiple_of(100) ){ println!("29 jours");}
         else {println!("28 jours")        } 
 
     }
@@ -288,7 +288,7 @@ fn tp3_exo4(){
 
         match saisie.trim().parse::<u32>(){
             Ok(0) => {break; },
-            Ok(4) => {if pos >0 {pos -=1;}},
+            Ok(4) => {pos = pos.saturating_sub(1);},
             Ok(6) => {if pos <4 {pos +=1;}},
             Ok(2) => {
                 if !was_croutch {croutch = true;}
